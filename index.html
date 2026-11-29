@@ -2505,8 +2505,14 @@ function meteo() {
   x.open("GET", "https://api.open-meteo.com/v1/forecast?latitude=" + CONFIG.lat + "&longitude=" + CONFIG.lon +
     "&current=temperature_2m,weather_code,wind_speed_10m&timezone=Europe%2FParis&_=" + new Date().getTime(), true);
   x.timeout = 15000;
+  function echec(cause) {
+    hs.className = "hs"; hs.style.display = "block";
+    hs.innerHTML = "Météo indisponible pour le moment (" + cause + ", code " + x.status + ")";
+  }
+  x.onerror = function () { echec("erreur réseau"); };
+  x.ontimeout = function () { echec("délai dépassé"); };
   x.onreadystatechange = function () {
-    if (x.readyState !== 4) return;
+    if (x.readyState !== 4 || x.status === 0) return;
     try {
       var c = JSON.parse(x.responseText).current;
       hs.innerHTML = Math.round(c.temperature_2m) + "°C<small>" + libelleMeteo(c.weather_code) + " · vent " + Math.round(c.wind_speed_10m) + " km/h</small>";
