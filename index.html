@@ -2506,8 +2506,14 @@ function meteo() {
     "&current=temperature_2m,weather_code,wind_speed_10m&timezone=Europe%2FParis&_=" + new Date().getTime(), true);
   x.timeout = 15000;
   function echec(cause) {
-    hs.className = "hs"; hs.style.display = "block";
-    hs.innerHTML = "Météo indisponible pour le moment (" + cause + ", code " + x.status + ")";
+    /* Secours : image wttr.in en HTTPS. Si elle échoue aussi, message avec la cause. */
+    var img = document.getElementById("meteo");
+    img.onload = function () { img.style.display = "block"; hs.style.display = "none"; };
+    img.onerror = function () {
+      hs.className = "hs"; hs.style.display = "block";
+      hs.innerHTML = "Météo indisponible pour le moment (" + cause + ", code " + x.status + ")";
+    };
+    img.src = "https://wttr.in/" + CONFIG.ville + "_0pq_lang=fr.png?_=" + new Date().getTime();
   }
   x.onerror = function () { echec("erreur réseau"); };
   x.ontimeout = function () { echec("délai dépassé"); };
