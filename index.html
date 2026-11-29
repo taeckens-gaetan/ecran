@@ -2508,9 +2508,10 @@ function meteo() {
     try {
       var c = JSON.parse(x.responseText).current;
       hs.innerHTML = Math.round(c.temperature_2m) + "°C<small>" + libelleMeteo(c.weather_code) + " · vent " + Math.round(c.wind_speed_10m) + " km/h</small>";
-      hs.className = "meteo-ok";
+      hs.className = "meteo-ok"; hs.style.display = "block";
     } catch (e) {
-      hs.className = "hs"; hs.innerHTML = "Météo indisponible pour le moment";
+      hs.className = "hs"; hs.style.display = "block";
+      hs.innerHTML = "Météo indisponible pour le moment (code " + x.status + ")";
     }
   };
   x.send();
