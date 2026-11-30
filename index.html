@@ -33,6 +33,7 @@ body { font-family: Calibri, "Helvetica Neue", Helvetica, Arial, sans-serif; -we
 .libres .c { display: inline-block; margin: 0 8px 8px 0; padding: 6px 12px; border: 2px solid #fff; border-radius: 10px; font-size: 22px; font-weight: bold; }
 .libres .c small { display: block; font-size: 12px; font-weight: normal; color: #aaa; }
 .libres .vide { font-size: 20px; color: #aaa; }
+.annonce { display: none; margin-top: 22px; padding: 12px 18px; border-left: 5px solid #a07050; background: #1c1c1c; font-size: 26px; line-height: 1.25; color: #fff; }
 
 /* Météo */
 .meteo { margin-top: 30px; border-top: 1px solid #333; padding-top: 18px; }
@@ -97,6 +98,7 @@ body { font-family: Calibri, "Helvetica Neue", Helvetica, Arial, sans-serif; -we
       <div class="titre">Encore de la place aujourd'hui</div>
       <div class="liste" id="libres-liste"></div>
     </div>
+    <div class="annonce" id="annonce"></div>
     <div class="meteo">
       <div class="titre">Météo · Comines</div>
       <img id="meteo" alt="" style="display:none">
@@ -2584,7 +2586,36 @@ function creneaux() {
 }
 
 /* Météo réactivée le 30/11/2026 : l'iPad 9 (iPadOS 27) remplace l'iPad mini (Safari 9). */
-qr(); tic(); creneaux(); meteo();
+/* Messages du salon : fichier messages.js (voir ce fichier pour le format).
+   Chaque message a des dates facultatives du/au (AAAA-MM-JJ) ; s'il y en a plusieurs, ils défilent. */
+var annonces = [], annonceIdx = 0;
+function afficherMessages(liste) {
+  var d = new Date(), auj = d.getFullYear() + "-" + deux(d.getMonth() + 1) + "-" + deux(d.getDate());
+  annonces = [];
+  for (var i = 0; i < (liste || []).length; i++) {
+    var m = liste[i];
+    if (!m || !m.texte) continue;
+    if (m.du && auj < m.du) continue;
+    if (m.au && auj > m.au) continue;
+    annonces.push(m.texte);
+  }
+  annonceIdx = 0; montrerAnnonce();
+}
+function montrerAnnonce() {
+  var el = document.getElementById("annonce");
+  if (!annonces.length) { el.style.display = "none"; return; }
+  el.innerHTML = annonces[annonceIdx % annonces.length].replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  el.style.display = "block";
+}
+function messages() {
+  var ancien = document.getElementById("jsonp-msg"); if (ancien) ancien.parentNode.removeChild(ancien);
+  var s = document.createElement("script"); s.id = "jsonp-msg";
+  s.src = "messages.js?_=" + new Date().getTime();
+  document.body.appendChild(s);
+}
+qr(); tic(); creneaux(); meteo(); messages();
+setInterval(messages, 600000);
+setInterval(function () { if (annonces.length > 1) { annonceIdx++; montrerAnnonce(); } }, 10000);
 setInterval(creneaux, CONFIG.creneauxToutesLesMinutes * 60000);
 setInterval(meteo, CONFIG.meteoToutesLesMinutes * 60000);
 setInterval(tic, 1000);
