@@ -97,6 +97,11 @@ body { font-family: Calibri, "Helvetica Neue", Helvetica, Arial, sans-serif; -we
       <div class="titre">Encore de la place aujourd'hui</div>
       <div class="liste" id="libres-liste"></div>
     </div>
+    <div class="meteo">
+      <div class="titre">Météo · Comines</div>
+      <img id="meteo" alt="" style="display:none">
+      <div class="hs" id="meteo-hs"></div>
+    </div>
   </div>
   <div class="col droite">
     <div class="photo"><div class="logo"></div><div class="logo-ba"></div></div>
@@ -2578,9 +2583,10 @@ function creneaux() {
   document.body.appendChild(s);
 }
 
-/* Météo retirée le 29/11/2026 : l'iPad mini (Safari 9) n'accepte aucune source météo externe testée. */
-qr(); tic(); creneaux();
+/* Météo réactivée le 30/11/2026 : l'iPad 9 (iPadOS 27) remplace l'iPad mini (Safari 9). */
+qr(); tic(); creneaux(); meteo();
 setInterval(creneaux, CONFIG.creneauxToutesLesMinutes * 60000);
+setInterval(meteo, CONFIG.meteoToutesLesMinutes * 60000);
 setInterval(tic, 1000);
 // Rechargement complet chaque nuit à 4h, pour repartir propre.
 setInterval(function () { var d = new Date(); if (d.getHours() === 4 && d.getMinutes() === 0 && d.getSeconds() < 2) location.reload(); }, 1000);
