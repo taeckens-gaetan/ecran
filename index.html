@@ -2546,6 +2546,19 @@ function afficherCreneaux(data) {
   var auj = d.getFullYear() + "-" + deux(d.getMonth() + 1) + "-" + deux(d.getDate());
   if (data && data.date && data.date !== auj) { bloc.style.display = "none"; return; }   // fichier périmé : on masque
   var c = (data && data.creneaux) || [];
+  // Au plus 3 créneaux par univers (Coiffure / Esthétique), pour que chacun apparaisse, en gardant l'ordre des heures
+  var nbU = 0, vus = {}, sel = [], k;
+  for (k = 0; k < c.length; k++) {
+    var pp = String(c[k].h).split(":"), mm = parseInt(pp[0], 10) * 60 + parseInt(pp[1] || "0", 10);
+    if (mm <= maintenant + CONFIG.delaiMinutes) continue;
+    var u = c[k].u || ""; if (!vus[u]) { vus[u] = 1; nbU++; }
+    sel.push(c[k]);
+  }
+  if (nbU > 1) {
+    var cpt = {}, res = [];
+    for (k = 0; k < sel.length; k++) { var uu = sel[k].u || ""; cpt[uu] = (cpt[uu] || 0) + 1; if (cpt[uu] <= 3) res.push(sel[k]); }
+    c = res;
+  }
   for (var i = 0; i < c.length && n < 6; i++) {
     var p = String(c[i].h).split(":"), m = parseInt(p[0], 10) * 60 + parseInt(p[1] || "0", 10);
     if (m <= maintenant + CONFIG.delaiMinutes) continue;
