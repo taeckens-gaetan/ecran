@@ -5,5 +5,6 @@
      {"texte": "Bientôt : une prothésiste ongulaire", "du": "2026-12-01"}
    Plusieurs messages actifs : ils défilent toutes les 10 secondes. */
 afficherMessages([
+  {"texte": "Un poste est à votre disposition pour une prothésiste ongulaire : venez rejoindre l'ambiance du salon !"},
   {"texte": "Joyeuses fêtes !", "du": "2026-12-15", "au": "2027-01-02"}
 ]);
