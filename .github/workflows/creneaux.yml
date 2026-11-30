@@ -1,0 +1,24 @@
+name: creneaux
+# Met à jour creneaux.js (créneaux libres du jour) toutes les 10 minutes de 6h à 22h (heure de Paris).
+on:
+  schedule:
+    - cron: "*/10 4-21 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: creneaux
+  cancel-in-progress: true
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Calcul des créneaux libres
+        run: node scripts/creneaux.js
+      - name: Publication si changement
+        run: |
+          git config user.name "creneaux-bot"
+          git config user.email "creneaux-bot@users.noreply.github.com"
+          git add creneaux.js
+          git diff --cached --quiet || (git commit -m "Créneaux libres du jour" && git push)

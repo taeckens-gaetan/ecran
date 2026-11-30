@@ -2422,10 +2422,12 @@ var qrcode = function() {
 var CONFIG = {
   // Adresse de l'appli de réservation une fois en ligne. Laisser "" tant qu'elle n'existe pas :
   // le QR code compose alors le numéro du salon.
-  urlReservation: "",
+  urlReservation: "https://reservation.soizic-coiffure.com",
   // Adresse qui donne les créneaux libres du jour (format JSONP, voir la note pour la Ginette du PC).
   // Laisser "" tant qu'elle n'existe pas : le bloc reste caché.
-  urlCreneaux: "",
+  urlCreneaux: "https://taeckens-gaetan.github.io/ecran/creneaux.js",
+  // Une cliente ne peut réserver en ligne que 2 h à l'avance : on n'affiche pas les créneaux plus proches
+  delaiMinutes: 120,
   creneauxToutesLesMinutes: 10,
   telephone: "+33953909553",
   ville: "Comines",
@@ -2541,10 +2543,12 @@ function qr() {
 function afficherCreneaux(data) {
   var bloc = document.getElementById("libres"), liste = document.getElementById("libres-liste");
   var d = new Date(), maintenant = d.getHours() * 60 + d.getMinutes(), html = "", n = 0;
+  var auj = d.getFullYear() + "-" + deux(d.getMonth() + 1) + "-" + deux(d.getDate());
+  if (data && data.date && data.date !== auj) { bloc.style.display = "none"; return; }   // fichier périmé : on masque
   var c = (data && data.creneaux) || [];
   for (var i = 0; i < c.length && n < 6; i++) {
     var p = String(c[i].h).split(":"), m = parseInt(p[0], 10) * 60 + parseInt(p[1] || "0", 10);
-    if (m <= maintenant + 10) continue;
+    if (m <= maintenant + CONFIG.delaiMinutes) continue;
     var estBA = /esth/i.test(String(c[i].u || ""));
     html += '<span class="c' + (estBA ? ' ba' : '') + '">' + hm(m) + (c[i].u ? '<small>' + c[i].u + '</small>' : '') + '</span>'; n++;
   }
