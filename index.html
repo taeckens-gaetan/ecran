@@ -33,8 +33,11 @@ body { font-family: Calibri, "Helvetica Neue", Helvetica, Arial, sans-serif; -we
 .libres .c { display: inline-block; margin: 0 8px 8px 0; padding: 6px 12px; border: 2px solid #fff; border-radius: 10px; font-size: 22px; font-weight: bold; }
 .libres .c small { display: block; font-size: 12px; font-weight: normal; color: #aaa; }
 .libres .vide { font-size: 20px; color: #aaa; }
-.wero { position: absolute; top: 30px; right: 30px; width: 150px; text-align: center; font-size: 17px; font-weight: bold; color: #fff; }
-.wero img { display: block; width: 150px; border-radius: 6px; margin-bottom: 8px; }
+.wero { position: absolute; right: 30px; bottom: 24px; width: 360px; height: 150px; }
+.wero img { float: right; width: 150px; height: 150px; background: #fff; }
+.wero .txt { margin-right: 170px; padding-top: 18px; text-align: right; }
+.wero .big { font-family: Georgia, "Times New Roman", serif; font-size: 27px; font-weight: bold; line-height: 1.1; color: #fff; }
+.wero .petit { font-size: 15px; color: #aaa; margin-top: 6px; }
 .annonce { display: none; margin-top: 22px; padding: 12px 18px; border-left: 5px solid #a07050; background: #1c1c1c; font-size: 26px; line-height: 1.25; color: #fff; }
 
 /* Météo */
@@ -100,7 +103,7 @@ body { font-family: Calibri, "Helvetica Neue", Helvetica, Arial, sans-serif; -we
       <div class="titre">Encore de la place aujourd'hui</div>
       <div class="liste" id="libres-liste"></div>
     </div>
-    <div class="wero"><img src="wero-qr.jpg" alt="">Payer avec Wero</div>
+    <div class="wero"><img src="wero-qr-w.png" alt=""><div class="txt"><div class="big">Payer<br>avec Wero</div><div class="petit">Scannez, puis saisissez le montant</div></div></div>
     <div class="annonce" id="annonce"></div>
     <div class="meteo">
       <div class="titre">Météo · Comines</div>
