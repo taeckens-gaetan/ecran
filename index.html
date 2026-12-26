@@ -33,12 +33,13 @@ body { font-family: Calibri, "Helvetica Neue", Helvetica, Arial, sans-serif; -we
 .libres .c { display: inline-block; margin: 0 8px 8px 0; padding: 6px 12px; border: 2px solid #fff; border-radius: 10px; font-size: 22px; font-weight: bold; }
 .libres .c small { display: block; font-size: 12px; font-weight: normal; color: #aaa; }
 .libres .vide { font-size: 20px; color: #aaa; }
-/* Dans l'image (456x470), le QR occupe 365 px de large (marges blanches ~46 px) : affichée à 187 px, le QR lui-même fait 150 px comme celui de réservation. */
-.wero { position: absolute; right: 11px; bottom: 3px; width: 420px; height: 193px; }
-.wero img { float: right; width: 187px; height: auto; background: #fff; }
-.wero .txt { margin-right: 207px; padding-top: 38px; text-align: right; }
-.wero .big { font-family: Georgia, "Times New Roman", serif; font-size: 27px; font-weight: bold; line-height: 1.1; color: #fff; }
-.wero .petit { font-size: 15px; color: #aaa; margin-top: 6px; }
+/* Paiement sans contact (tap to pay) : pastille de 150 px, comme le QR de réservation. */
+.tap { position: absolute; right: 30px; bottom: 24px; width: 400px; height: 150px; }
+.tap .picto { float: right; width: 150px; height: 150px; border-radius: 18px; background: #fff; }
+.tap .picto svg { display: block; width: 150px; height: 150px; }
+.tap .txt { margin-right: 170px; padding-top: 26px; text-align: right; }
+.tap .big { font-family: Georgia, "Times New Roman", serif; font-size: 27px; font-weight: bold; line-height: 1.1; color: #fff; }
+.tap .petit { font-size: 15px; color: #aaa; margin-top: 6px; }
 .annonce { display: none; margin-top: 22px; padding: 12px 18px; border-left: 5px solid #a07050; background: #1c1c1c; font-size: 26px; line-height: 1.25; color: #fff; }
 
 /* Météo */
@@ -104,7 +105,7 @@ body { font-family: Calibri, "Helvetica Neue", Helvetica, Arial, sans-serif; -we
       <div class="titre">Encore de la place aujourd'hui</div>
       <div class="liste" id="libres-liste"></div>
     </div>
-    <div class="wero"><img src="wero-qr-w.png" alt=""><div class="txt"><div class="big">Payer<br>avec Wero</div><div class="petit">Scannez, puis saisissez le montant</div></div></div>
+    <div class="tap"><div class="picto"><svg viewBox="0 0 150 150" fill="none" stroke="#111" stroke-width="9" stroke-linecap="round"><path d="M48 62 Q58 75 48 88"/><path d="M65 50 Q85 75 65 100"/><path d="M82 39 Q112 75 82 111"/><path d="M99 28 Q139 75 99 122"/></svg></div><div class="txt"><div class="big">Paiement<br>sans contact</div><div class="petit">Tap to pay : carte ou téléphone</div></div></div>
     <div class="annonce" id="annonce"></div>
     <div class="meteo">
       <div class="titre">Météo · Comines</div>
